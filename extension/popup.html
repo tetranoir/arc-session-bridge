@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Arc Session Bridge</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      width: 320px;
+      margin: 0;
+      padding: 14px;
+      background: #111318;
+      color: #e6e8ee;
+      font-size: 13px;
+    }
+    h1 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+    .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .pill.ok { background: #143d27; color: #6ee7a8; }
+    .pill.err { background: #441c1c; color: #f89898; }
+    .card { background: #1a1d26; border: 1px solid #2b3040; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    input[type="text"] {
+      width: 100%; box-sizing: border-box; margin-top: 6px; padding: 6px 8px;
+      background: #0f1117; color: #e6e8ee; border: 1px solid #2f3547; border-radius: 6px; font-size: 12px;
+    }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    button {
+      background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 7px 9px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button.secondary { background: #262b38; color: #dbe1f0; }
+    button:hover { opacity: 0.92; }
+    .meta { font-size: 11px; color: #9aa3b8; margin-top: 6px; word-break: break-all; }
+    #msg { font-size: 11px; color: #93c5fd; margin-top: 8px; min-height: 15px; }
+  </style>
+</head>
+<body>
+  <h1>
+    <span>Arc Session Bridge</span>
+    <span id="status-pill" class="pill err">Offline</span>
+  </h1>
+
+  <div class="card">
+    <div class="row">
+      <label><input id="enabled" type="checkbox" checked /> Allow on-demand CLI pulls</label>
+      <button id="reconnect" class="secondary">Reconnect</button>
+    </div>
+    <div class="meta">Allowlist (comma-separated domains; blank = any):</div>
+    <input id="allowlist" type="text" placeholder="google.com, mercury.com, stripe.com" />
+    <div class="meta" id="ext-id"></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <strong>Quick Export (to ~/.config/arc-session-bridge/exports)</strong>
+    </div>
+    <div class="btns">
+      <button id="export-active">Active Tab</button>
+      <button id="export-google" class="secondary">Google / Gmail</button>
+      <button id="export-mercury" class="secondary">Mercury</button>
+      <button id="export-stripe" class="secondary">Stripe</button>
+    </div>
+    <div id="msg"></div>
+    <div class="meta" id="last-export"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

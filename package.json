@@ -1,0 +1,16 @@
+{
+  "name": "arc-session-bridge",
+  "version": "1.0.0",
+  "description": "Export Arc browser cookies and open-tab localStorage on demand via SQLite/Keychain CLI or MV3 Native Messaging extension",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "arc-export": "./arc-export.mjs"
+  },
+  "scripts": {
+    "test": "node ./test.mjs"
+  }
+}

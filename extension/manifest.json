@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Arc Session Bridge",
+  "version": "1.0.0",
+  "description": "Exports Arc browser cookies and open-tab localStorage on demand to local CLI / Lor agent-browser via Native Messaging.",
+  "permissions": [
+    "cookies",
+    "tabs",
+    "scripting",
+    "storage",
+    "nativeMessaging",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Arc Session Bridge"
+  }
+}
